@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sun-primary: #f59e0b;
+  --sun-secondary: #fbbf24;
+  --cloud-color: #94a3b8;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+/* Custom animations */
+@keyframes pulse-sun {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+@keyframes float-clouds {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+.sun-pulse {
+  animation: pulse-sun 3s ease-in-out infinite;
+}
+
+.cloud-move {
+  animation: float-clouds 30s linear infinite;
+}
+
+/* Glass effect for cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Weather condition backgrounds */
+.sunny-bg {
+  background: linear-gradient(135deg, #60a5fa 0%, #fde047 100%);
+}
+
+.cloudy-bg {
+  background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+}
+
+.partly-cloudy-bg {
+  background: linear-gradient(135deg, #60a5fa 0%, #94a3b8 50%, #fde047 100%);
+}
